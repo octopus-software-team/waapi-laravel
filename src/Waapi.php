@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
+use OctopusTeam\Waapi\Events\WebhookReceived;
 
 class Waapi
 {
@@ -70,6 +71,9 @@ class Waapi
 
             // Log the incoming webhook data
             Log::info('WAAPI Webhook received:', $data);
+
+            // Fire event so the user can listen to it
+            WebhookReceived::dispatch($data);
 
             return [
                 'success' => true,
@@ -141,7 +145,7 @@ class Waapi
      * @param int $limit The maximum number of requests to retrieve.
      * @return array An array of the decoded content from each request.
      */
-    public function getWebHookSiteContent(int $limit = 50)
+    public function getWebhookSiteContent(int $limit = 50)
     {
         $data = $this->getWebhookSiteData($limit);
 
@@ -279,7 +283,46 @@ class Waapi
      * @param bool $sandbox Whether to use the sandbox environment.
      * @return array The formatted API response.
      */
-    public function sendOtp(string $phone, string $otp, bool $verify = false, bool $sandbox = false): array
+    public function sendOtp(string $phone, string $otp, bool $verify = false, bool $sandbox = false, string $messageFormat = ":otp is your code. Don't share it."): array
+    {
+        $message = str_replace(':otp', $otp, $messageFormat);
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($this->url, [
+                'appkey' => $this->appkey,
+                'authkey' => $this->authkey,
+                'to' => $phone,
+                'message' => $message,
+                'sandbox' => $sandbox,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get the base API URL by stripping the default endpoint path.
+     *
+     * @return string
+     */
+    protected function getBaseApiUrl(): string
+    {
+        // Assuming the default config url ends with /create-message, we strip it to get the base.
+        // If the user configured a base URL, this logic might need adjustment, but this covers the default case.
+        return rtrim(str_replace('/create-message', '', $this->url), '/');
+    }
+
+    /**
+     * Send a media message (file) to a phone number.
+     *
+     * @param string $phone The recipient's phone number.
+     * @param string $message The caption/message.
+     * @param string $fileUrl The direct URL to the file.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @param bool $sandbox Whether to use the sandbox environment.
+     * @return array The formatted API response.
+     */
+    public function sendMedia(string $phone, string $message, string $fileUrl, bool $verify = false, bool $sandbox = false): array
     {
         $response = Http::withOptions(['verify' => $verify])
             ->asForm()
@@ -287,8 +330,194 @@ class Waapi
                 'appkey' => $this->appkey,
                 'authkey' => $this->authkey,
                 'to' => $phone,
-                'message' => "{$otp} is your code. Don't share it.",
+                'message' => $message,
+                'file' => $fileUrl,
                 'sandbox' => $sandbox,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a template message to a phone number.
+     *
+     * @param string $phone The recipient's phone number.
+     * @param string $templateId The template ID.
+     * @param array $variables Associative array of variables, e.g. ['variables[{1}]' => 'Value'].
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @param bool $sandbox Whether to use the sandbox environment.
+     * @return array The formatted API response.
+     */
+    public function sendTemplate(string $phone, string $templateId, array $variables = [], bool $verify = false, bool $sandbox = false): array
+    {
+        $data = [
+            'appkey' => $this->appkey,
+            'authkey' => $this->authkey,
+            'to' => $phone,
+            'template_id' => $templateId,
+            'sandbox' => $sandbox,
+        ];
+
+        // Merge variables into the data array
+        // Expected keys inside $variables should match API requirements (e.g. "variables[{1}]")
+        foreach ($variables as $key => $value) {
+            $data[$key] = $value;
+        }
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($this->url, $data);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a sticker to a phone number.
+     *
+     * @param string $phone The recipient's phone number.
+     * @param string $stickerUrl The URL of the sticker image (webp).
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @param bool $sandbox Whether to use the sandbox environment.
+     * @return array The formatted API response.
+     */
+    public function sendSticker(string $phone, string $stickerUrl, bool $verify = false, bool $sandbox = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/send-sticker';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, [
+                'appkey' => $this->appkey,
+                'authkey' => $this->authkey,
+                'to' => $phone,
+                'url' => $stickerUrl,
+                'sandbox' => $sandbox,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a voice note to a phone number.
+     *
+     * @param string $phone The recipient's phone number.
+     * @param string $audioUrl The URL of the audio file.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @param bool $sandbox Whether to use the sandbox environment.
+     * @return array The formatted API response.
+     */
+    public function sendVoice(string $phone, string $audioUrl, bool $verify = false, bool $sandbox = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/send-voice';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, [
+                'appkey' => $this->appkey,
+                'authkey' => $this->authkey,
+                'to' => $phone,
+                'url' => $audioUrl,
+                'sandbox' => $sandbox,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a location to a phone number.
+     *
+     * @param string $phone The recipient's phone number.
+     * @param string $latitude Latitude.
+     * @param string $longitude Longitude.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @param bool $sandbox Whether to use the sandbox environment.
+     * @return array The formatted API response.
+     */
+    public function sendLocation(string $phone, string $latitude, string $longitude, bool $verify = false, bool $sandbox = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/send-location';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, [
+                'appkey' => $this->appkey,
+                'authkey' => $this->authkey,
+                'to' => $phone,
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+                'sandbox' => $sandbox,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a contact card to a phone number.
+     *
+     * @param string $phone The recipient's phone number.
+     * @param string $contactName The contact's name.
+     * @param string $contactNumber The contact's phone number.
+     * @param string $organization The contact's organization.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @param bool $sandbox Whether to use the sandbox environment.
+     * @return array The formatted API response.
+     */
+    public function sendContact(string $phone, string $contactName, string $contactNumber, string $organization, bool $verify = false, bool $sandbox = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/send-contact';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, [
+                'appkey' => $this->appkey,
+                'authkey' => $this->authkey,
+                'to' => $phone,
+                'contact[name]' => $contactName,
+                'contact[number]' => $contactNumber,
+                'contact[organization]' => $organization,
+                'sandbox' => $sandbox,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get the status of a device.
+     *
+     * @param string $deviceId The device ID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getDeviceStatus(string $deviceId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/get-status';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, [
+                'device_id' => $deviceId,
+                'authkey' => $this->authkey,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get the QR code for a device.
+     *
+     * @param string $deviceId The device ID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getQrCode(string $deviceId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/get-qr';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, [
+                'device_id' => $deviceId,
+                'authkey' => $this->authkey,
             ]);
 
         return $this->formatResponse($response);
