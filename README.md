@@ -1,6 +1,6 @@
 # WAAPI Laravel Package
 
-![WAAPI Logo](assets/cover.png)
+![WAAPI Logo](assets/cover.jpg)
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/octopusteam/waapi-laravel.svg?style=flat-square)](https://packagist.org/packages/octopusteam/waapi-laravel)
 [![Total Downloads](https://img.shields.io/packagist/dt/octopusteam/waapi-laravel.svg?style=flat-square)](https://packagist.org/packages/octopusteam/waapi-laravel)
