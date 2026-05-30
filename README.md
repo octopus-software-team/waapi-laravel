@@ -11,6 +11,9 @@ This package provides a simple and expressive API for interacting with the WAAPI
 ## Features
 
 - Send text messages, media, templates, stickers, voice notes, locations, and contacts.
+- **New** Send conversation messages and check contact presence.
+- **New** Manage Devices and Apps (Create, Read, Update, Delete).
+- **New** Check messages status and fetch profile pictures in batch.
 - Fluent and expressive API.
 - Automatic webhook route registration.
 - **New** `WebhookReceived` event for incoming data.
@@ -79,6 +82,9 @@ Waapi::sendLocation('201xxxxxxxxx', '30.0444', '31.2357');
 
 // Send Contact
 Waapi::sendContact('201xxxxxxxxx', 'John Doe', '201xxxxxxxxx', 'Octopus Team');
+
+// Send Conversation Message
+Waapi::sendConversationMessage('201xxxxxxxxx', 'Hello from conversation');
 ```
 
 ### Device Status & QR Code
@@ -89,6 +95,71 @@ $status = Waapi::getDeviceStatus('device_id');
 
 // Get QR Code
 $qr = Waapi::getQrCode('device_id');
+```
+
+### Message Status
+
+```php
+// Get single message status
+$status = Waapi::getMessageStatus('message_id');
+
+// Get multiple messages status
+$status = Waapi::getMessagesStatus(['id1', 'id2', 'id3']);
+```
+
+### Devices Management
+
+```php
+// Get all devices
+$devices = Waapi::getDevices();
+
+// Create a new device
+$device = Waapi::createDevice('New Device Name', 'https://webhook.site/...');
+
+// Get a specific device
+$device = Waapi::getDevice('device_id');
+
+// Update a device
+$updated = Waapi::updateDevice('device_id', 'Updated Name', 'https://webhook.site/...');
+
+// Delete a device
+$deleted = Waapi::deleteDevice('device_id');
+```
+
+### Apps Management
+
+```php
+// Get all apps
+$apps = Waapi::getApps();
+
+// Create a new app
+$app = Waapi::createApp('App Name', 'device_id', 'https://example.com');
+
+// Get a specific app
+$app = Waapi::getApp('app_id');
+
+// Delete an app
+$deleted = Waapi::deleteApp('app_id');
+```
+
+### Profile & Presence
+
+```php
+// Check contact presence on WhatsApp
+$presence = Waapi::contactPresence('device_id', '201xxxxxxxxx');
+
+// Get Profile Pictures (batch)
+$pictures = Waapi::getProfilePictures(['201xxxxxxxxx', '201yyyyyyyyy'], 'device_id');
+```
+
+### Webhook Settings API
+
+```php
+// Get current webhook settings
+$settings = Waapi::getWebhookSettings();
+
+// Update webhook settings
+$updated = Waapi::updateWebhookSettings('https://example.com/webhook');
 ```
 
 ### Webhook Handling

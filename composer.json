@@ -1,5 +1,6 @@
 {
   "name": "octopusteam/waapi-laravel",
+  "version": "3.0.1",
   "description": "WAAPI whatsapp api integration for Laravel",
   "keywords": [
     "laravel",

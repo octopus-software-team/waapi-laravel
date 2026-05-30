@@ -522,4 +522,346 @@ class Waapi
 
         return $this->formatResponse($response);
     }
+
+    /**
+     * Get the status of multiple messages.
+     *
+     * @param array $messageIds Array of message IDs.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getMessagesStatus(array $messageIds, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/messages/status';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['X-Auth-Key' => $this->authkey])
+            ->asForm()
+            ->post($url, [
+                'message_ids' => $messageIds,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get the status of a single message.
+     *
+     * @param string $messageId The message ID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getMessageStatus(string $messageId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/messages/' . $messageId . '/status';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['X-Auth-Key' => $this->authkey])
+            ->get($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a message to a conversation.
+     *
+     * @param string $to The recipient's phone number.
+     * @param string $message The message content.
+     * @param string $type The message type (default: text).
+     * @param array $customData Additional custom data.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function sendConversationMessage(string $to, string $message, string $type = 'text', array $customData = [], bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/conversations/send-message';
+
+        $data = [
+            'appkey' => $this->appkey,
+            'authkey' => $this->authkey,
+            'to' => $to,
+            'type' => $type,
+            'message' => $message,
+        ];
+        
+        foreach ($customData as $key => $val) {
+            $data[$key] = $val;
+        }
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->asForm()
+            ->post($url, $data);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Check contact presence on WhatsApp.
+     *
+     * @param string $deviceId The device ID.
+     * @param string $phone The phone number to check.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function contactPresence(string $deviceId, string $phone, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/contact-presence';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->asForm()
+            ->post($url, [
+                'device_id' => $deviceId,
+                'phone' => $phone,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get all devices.
+     *
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getDevices(bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/devices';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->get($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Create a new device.
+     *
+     * @param string $name The device name.
+     * @param string $webhookUrl The webhook URL for the device.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function createDevice(string $name, string $webhookUrl = '', bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/devices';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->asForm()
+            ->post($url, [
+                'name' => $name,
+                'webhook_url' => $webhookUrl,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get a specific device.
+     *
+     * @param string $deviceId The device UUID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getDevice(string $deviceId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/devices/' . $deviceId;
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->get($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Update a device.
+     *
+     * @param string $deviceId The device UUID.
+     * @param string $name The new device name.
+     * @param string $webhookUrl The new webhook URL.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function updateDevice(string $deviceId, string $name, string $webhookUrl = '', bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/devices/' . $deviceId;
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->asForm()
+            ->put($url, [
+                'name' => $name,
+                'webhook_url' => $webhookUrl,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Delete a device.
+     *
+     * @param string $deviceId The device UUID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function deleteDevice(string $deviceId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/devices/' . $deviceId;
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->delete($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get all apps.
+     *
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getApps(bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/apps';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->get($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Create a new app.
+     *
+     * @param string $name The app name.
+     * @param string $deviceId The device UUID or ID.
+     * @param string $website The app website.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function createApp(string $name, string $deviceId, string $website = '', bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/apps';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->asForm()
+            ->post($url, [
+                'name' => $name,
+                'device' => $deviceId,
+                'website' => $website,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get a specific app.
+     *
+     * @param string $appId The app UUID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getApp(string $appId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/apps/' . $appId;
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->get($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Delete an app.
+     *
+     * @param string $appId The app UUID.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function deleteApp(string $appId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/apps/' . $appId;
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->delete($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get webhook settings.
+     *
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getWebhookSettings(bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/webhook-settings';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->get($url);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Update webhook settings.
+     *
+     * @param string $webhookUrl The new webhook URL.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function updateWebhookSettings(string $webhookUrl, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/webhook-settings';
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->post($url, [
+                'webhook_url' => $webhookUrl,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Get profile pictures (batch).
+     *
+     * @param array $phones Array of phone numbers.
+     * @param string|null $deviceId Optional specific device UUID.
+     * @param bool $isGroup Whether the phones are group JIDs.
+     * @param bool $verify Whether to verify the SSL certificate.
+     * @return array The formatted API response.
+     */
+    public function getProfilePictures(array $phones, ?string $deviceId = null, bool $isGroup = false, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/get-profile-pictures';
+
+        $query = [
+            'isGroup' => $isGroup ? 1 : 0,
+        ];
+        
+        foreach ($phones as $index => $phone) {
+            $query["phones[{$index}]"] = $phone;
+        }
+
+        if ($deviceId) {
+            $query['device_id'] = $deviceId;
+        }
+
+        $response = Http::withOptions(['verify' => $verify])
+            ->withHeaders(['authkey' => $this->authkey])
+            ->get($url, $query);
+
+        return $this->formatResponse($response);
+    }
 }

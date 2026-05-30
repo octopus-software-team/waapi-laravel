@@ -1,0 +1,2648 @@
+{
+    "info": {
+        "name": "WAAPI PRO OCTOPUS TEAM",
+        "description": "",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "get Message Status",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "message_ids[0]",
+                            "value": "89",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message_ids[1]",
+                            "value": "90",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message_ids[2]",
+                            "value": "91",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message_ids[3]",
+                            "value": "92",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message_ids[4]",
+                            "value": "93",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "X-Auth-Key",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/messages/status",
+                    "path": [
+                        "messages",
+                        "status"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/messages/status",
+                            "path": [
+                                "messages",
+                                "status"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "description": "International format e.g., 2010xxxxxxxx",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "message",
+                                    "value": "Hello from WAAPI Postman!",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "get Massages Status",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": []
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/messages/23/status",
+                    "path": [
+                        "messages",
+                        "23",
+                        "status"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/messages/23/status",
+                            "path": [
+                                "messages",
+                                "23",
+                                "status"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "description": "International format e.g., 2010xxxxxxxx",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "message",
+                                    "value": "Hello from WAAPI Postman!",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Text Message",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "description": "International format e.g., 2010xxxxxxxx",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message",
+                            "value": "Hello from WAAPI Postman!",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/create-message",
+                    "path": [
+                        "create-message"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/create-message",
+                            "path": [
+                                "create-message"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "description": "International format e.g., 2010xxxxxxxx",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "message",
+                                    "value": "Hello from WAAPI Postman!",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Auto Device Send Message",
+            "description": "Send a message using the user's connected devices automatically. AuthKey must be sent in the header only. The API picks the least recently used connected device to distribute traffic evenly; no appkey is required.",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"to\": \"{{receiver_number}}\",\n    \"type\": \"text\",\n    \"message\": \"Hello from WAAPI auto device routing!\",\n    \"custom_data\": {\n        \"order_id\": \"ORD-1001\"\n    }\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/send-message",
+                    "path": [
+                        "send-message"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/send-message",
+                            "path": [
+                                "send-message"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"to\": \"{{receiver_number}}\",\n    \"type\": \"text\",\n    \"message\": \"Hello from WAAPI auto device routing!\",\n    \"custom_data\": {\n        \"order_id\": \"ORD-1001\"\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n    \"message_status\": \"Success\",\n    \"data\": {\n        \"message_id\": 123,\n        \"chat_id\": \"chat_...\",\n        \"status\": \"queued\",\n        \"from\": \"2010yyyyyyyy\",\n        \"to\": \"{{receiver_number}}\",\n        \"type\": \"plain-text\",\n        \"custom_data\": {\n            \"order_id\": \"ORD-1001\"\n        },\n        \"status_code\": 200,\n        \"device\": {\n            \"id\": 15,\n            \"uuid\": \"DEVICE_UUID\",\n            \"name\": \"Sales WhatsApp\",\n            \"phone\": \"2010yyyyyyyy\"\n        },\n        \"selection\": {\n            \"strategy\": \"least_recently_used_round_robin\",\n            \"attempt\": 1,\n            \"connected_devices\": 3\n        }\n    }\n}"
+                },
+                {
+                    "name": "No Connected Devices",
+                    "originalRequest": {},
+                    "cookie": [],
+                    "status": "Conflict",
+                    "code": 409,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n    \"error\": \"No connected devices are available for this account.\",\n    \"status\": 409\n}"
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Conversation Send Message",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "description": "International format e.g., 2010xxxxxxxx",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "type",
+                            "value": "text",
+                            "description": "text, media, file, image, video, audio, voice, sticker, contact, location, link, template",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message",
+                            "value": "Hello from a tracked conversation!",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "url",
+                            "value": "https://example.com/file.pdf",
+                            "description": "Use for media/file/image/video/audio/voice/sticker. Disable for text.",
+                            "type": "text",
+                            "disabled": true
+                        },
+                        {
+                            "key": "template_id",
+                            "value": "YOUR_TEMPLATE_ID",
+                            "description": "Use with type=template",
+                            "type": "text",
+                            "disabled": true
+                        },
+                        {
+                            "key": "latitude",
+                            "value": "30.0444",
+                            "description": "Use with type=location",
+                            "type": "text",
+                            "disabled": true
+                        },
+                        {
+                            "key": "longitude",
+                            "value": "31.2357",
+                            "description": "Use with type=location",
+                            "type": "text",
+                            "disabled": true
+                        },
+                        {
+                            "key": "contact",
+                            "value": "{\"displayName\":\"Support\",\"phoneNumber\":\"201000000000\"}",
+                            "description": "Use with type=contact",
+                            "type": "text",
+                            "disabled": true
+                        },
+                        {
+                            "key": "custom_data[order_id]",
+                            "value": "ORD-1001",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "custom_data[customer][tier]",
+                            "value": "gold",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/conversations/send-message",
+                    "path": [
+                        "conversations",
+                        "send-message"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/conversations/send-message",
+                            "path": [
+                                "conversations",
+                                "send-message"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "description": "International format e.g., 2010xxxxxxxx",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "text",
+                                    "description": "text, media, file, image, video, audio, voice, sticker, contact, location, link, template",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "message",
+                                    "value": "Hello from a tracked conversation!",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "url",
+                                    "value": "https://example.com/file.pdf",
+                                    "description": "Use for media/file/image/video/audio/voice/sticker. Disable for text.",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "template_id",
+                                    "value": "YOUR_TEMPLATE_ID",
+                                    "description": "Use with type=template",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "latitude",
+                                    "value": "30.0444",
+                                    "description": "Use with type=location",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "longitude",
+                                    "value": "31.2357",
+                                    "description": "Use with type=location",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "contact",
+                                    "value": "{\"displayName\":\"Support\",\"phoneNumber\":\"201000000000\"}",
+                                    "description": "Use with type=contact",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "custom_data[order_id]",
+                                    "value": "ORD-1001",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "custom_data[customer][tier]",
+                                    "value": "gold",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": []
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Media Message",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "message",
+                            "value": "Here is an invoice file",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "file",
+                            "value": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                            "description": "Direct link to the file",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/create-message",
+                    "path": [
+                        "create-message"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/create-message",
+                            "path": [
+                                "create-message"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "message",
+                                    "value": "Here is an invoice file",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "file",
+                                    "value": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                                    "description": "Direct link to the file",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Template Message",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "template_id",
+                            "value": "YOUR_TEMPLATE_ID",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "variables[{1}]",
+                            "value": "Variable 1",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "variables[{2}]",
+                            "value": "Variable 2",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/create-message",
+                    "path": [
+                        "create-message"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/create-message",
+                            "path": [
+                                "create-message"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "template_id",
+                                    "value": "YOUR_TEMPLATE_ID",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "variables[{1}]",
+                                    "value": "Variable 1",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "variables[{2}]",
+                                    "value": "Variable 2",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Sticker",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "url",
+                            "value": "https://img-06.stickers.cloud/packs/5df297e3-a7f0-44e0-a6d1-43bdb09b793c/webp/8709a42d-0579-4314-b659-9c2cdb979305.webp",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/send-sticker",
+                    "path": [
+                        "send-sticker"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/send-sticker",
+                            "path": [
+                                "send-sticker"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "url",
+                                    "value": "https://img-06.stickers.cloud/packs/5df297e3-a7f0-44e0-a6d1-43bdb09b793c/webp/8709a42d-0579-4314-b659-9c2cdb979305.webp",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Voice Note",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "url",
+                            "value": "https://commondatastorage.googleapis.com/codeskulptor-assets/Evillaugh.ogg",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/send-voice",
+                    "path": [
+                        "send-voice"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/send-voice",
+                            "path": [
+                                "send-voice"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "url",
+                                    "value": "https://commondatastorage.googleapis.com/codeskulptor-assets/Evillaugh.ogg",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Location",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "latitude",
+                            "value": "30.0444",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "longitude",
+                            "value": "31.2357",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/send-location",
+                    "path": [
+                        "send-location"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/send-location",
+                            "path": [
+                                "send-location"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "latitude",
+                                    "value": "30.0444",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "longitude",
+                                    "value": "31.2357",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Send Contact",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "appkey",
+                            "value": "{{appkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "contact[name]",
+                            "value": "John Doe",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "contact[number]",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "contact[organization]",
+                            "value": "Octopus Team",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/send-contact",
+                    "path": [
+                        "send-contact"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/send-contact",
+                            "path": [
+                                "send-contact"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "appkey",
+                                    "value": "{{appkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "contact[name]",
+                                    "value": "John Doe",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "contact[number]",
+                                    "value": "{{receiver_number}}",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "contact[organization]",
+                                    "value": "Octopus Team",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Device Status",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "device_id",
+                            "value": "DEVICE_ID",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "authkey",
+                            "value": "{{authkey}}",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/get-status",
+                    "path": [
+                        "get-status"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/get-status",
+                            "path": [
+                                "get-status"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "device_id",
+                                    "value": "DEVICE_ID",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Contact Presence",
+            "description": "Check if a contact is online, typing, or recording.",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "device_id",
+                            "value": "{{device_uuid}}",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "phone",
+                            "value": "{{receiver_number}}",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "type": "text",
+                        "disabled": false
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/contact-presence",
+                    "path": [
+                        "contact-presence"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get QR Code",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": []
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/get-qr?device_id={{device_uuid}}",
+                    "path": [
+                        "get-qr"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [
+                        {
+                            "key": "device_id",
+                            "value": "{{device_uuid}}",
+                            "description": "",
+                            "type": "string"
+                        }
+                    ],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/get-qr?device_id={{device_uuid}}",
+                            "path": [
+                                "get-qr"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "device_id",
+                                    "value": "DEVICE_ID",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "authkey",
+                                    "value": "{{authkey}}",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Devices",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/devices",
+                    "path": [
+                        "devices"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/devices",
+                            "path": [
+                                "devices"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Create Device",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "My New Device",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "webhook_url",
+                            "value": "https://example.com/webhook",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/devices",
+                    "path": [
+                        "devices"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/devices",
+                            "path": [
+                                "devices"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "name",
+                                    "value": "My New Device",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "webhook_url",
+                                    "value": "https://example.com/webhook",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Specific Device",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/devices/DEVICE_UUID",
+                    "path": [
+                        "devices",
+                        "DEVICE_UUID"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/devices/DEVICE_UUID",
+                            "path": [
+                                "devices",
+                                "DEVICE_UUID"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Update Device",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "PUT",
+                "body": {
+                    "mode": "urlencoded",
+                    "urlencoded": [
+                        {
+                            "key": "name",
+                            "value": "Updated Device Name",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "webhook_url",
+                            "value": "https://example.com/updated-webhook",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/devices/DEVICE_UUID",
+                    "path": [
+                        "devices",
+                        "DEVICE_UUID"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/x-www-form-urlencoded",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/devices/DEVICE_UUID",
+                            "path": [
+                                "devices",
+                                "DEVICE_UUID"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "name",
+                                    "value": "Updated Device Name",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "webhook_url",
+                                    "value": "https://example.com/updated-webhook",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Delete Device",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "DELETE",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/devices/DEVICE_UUID",
+                    "path": [
+                        "devices",
+                        "DEVICE_UUID"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/devices/DEVICE_UUID",
+                            "path": [
+                                "devices",
+                                "DEVICE_UUID"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Apps",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/apps",
+                    "path": [
+                        "apps"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/apps",
+                            "path": [
+                                "apps"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Create App",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "My New App",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "device",
+                            "value": "DEVICE_UUID_OR_ID",
+                            "type": "text",
+                            "disabled": false
+                        },
+                        {
+                            "key": "website",
+                            "value": "https://mywebsite.com",
+                            "type": "text",
+                            "disabled": false
+                        }
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/apps",
+                    "path": [
+                        "apps"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/apps",
+                            "path": [
+                                "apps"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "name",
+                                    "value": "My New App",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "device",
+                                    "value": "DEVICE_UUID_OR_ID",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "website",
+                                    "value": "https://mywebsite.com",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Specific App",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/apps/APP_UUID",
+                    "path": [
+                        "apps",
+                        "APP_UUID"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/apps/APP_UUID",
+                            "path": [
+                                "apps",
+                                "APP_UUID"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Delete App",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "DELETE",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/apps/APP_UUID",
+                    "path": [
+                        "apps",
+                        "APP_UUID"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/apps/APP_UUID",
+                            "path": [
+                                "apps",
+                                "APP_UUID"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": [],
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "text",
+                    "header": [],
+                    "body": ""
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Webhook Settings",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {},
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/webhook-settings",
+                    "path": [
+                        "webhook-settings"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/webhook-settings",
+                            "path": [
+                                "webhook-settings"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {}
+                    },
+                    "cookie": []
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Update Webhook Settings",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "POST",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"webhook_url\":\"https://webhook.site/816f0cd9-fd5f-4338-abdf-2b0916fc1a33\"\n\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/webhook-settings",
+                    "path": [
+                        "webhook-settings"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/webhook-settings",
+                            "path": [
+                                "webhook-settings"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "webhook_url",
+                                    "value": "https://example.com/webhooks/waapi",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": []
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        },
+        {
+            "name": "Get Profile Pictures (Batch)",
+            "description": "",
+            "event": [],
+            "auth": {},
+            "request": {
+                "auth": {},
+                "method": "GET",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": []
+                },
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "description": "",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/get-profile-pictures?phones%5B0%5D=201227570627&phones%5B1%5D=2012xxxxxxxx&device_id={{device_uuid}}&isGroup=0",
+                    "path": [
+                        "get-profile-pictures"
+                    ],
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "query": [
+                        {
+                            "key": "phones[0]",
+                            "value": [
+                                "201227570627"
+                            ],
+                            "description": "",
+                            "type": "string"
+                        },
+                        {
+                            "key": "phones[1]",
+                            "value": "2012xxxxxxxx",
+                            "description": "",
+                            "type": "string"
+                        },
+                        {
+                            "key": "device_id",
+                            "value": "{{device_uuid}}",
+                            "description": "Optional: Specific device UUID",
+                            "type": "string"
+                        },
+                        {
+                            "key": "isGroup",
+                            "value": "0",
+                            "description": "",
+                            "type": "string"
+                        }
+                    ],
+                    "variable": []
+                }
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "authkey",
+                                "value": "{{authkey}}",
+                                "description": "",
+                                "disabled": false
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/get-profile-pictures",
+                            "path": [
+                                "get-profile-pictures"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "phones[]",
+                                    "value": [
+                                        "2010xxxxxxxx",
+                                        "2012xxxxxxxx"
+                                    ],
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "device_id",
+                                    "value": "{{device_uuid}}",
+                                    "description": "Optional: Specific device UUID",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "isGroup",
+                                    "value": "0",
+                                    "type": "text",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    },
+                    "cookie": []
+                }
+            ],
+            "protocolProfileBehavior": {
+                "strictSSL": false,
+                "followRedirects": true
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://waapi.octopusteam.net/api",
+            "type": "string"
+        },
+        {
+            "key": "authkey",
+            "value": "YOUR_AUTH_KEY",
+            "type": "string"
+        },
+        {
+            "key": "appkey",
+            "value": "YOUR_APP_KEY",
+            "type": "string"
+        },
+        {
+            "key": "device_uuid",
+            "value": "YOUR_DEVICE_UUID",
+            "type": "string"
+        },
+        {
+            "key": "receiver_number",
+            "value": "2010XXXXXXXX",
+            "type": "string"
+        }
+    ],
+    "event": [],
+    "auth": {}
+}
