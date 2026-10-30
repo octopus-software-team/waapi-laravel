@@ -9,9 +9,9 @@
             "name": "get Message Status",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -135,9 +135,9 @@
             "name": "get Massages Status",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
                 "body": {
                     "mode": "formdata",
@@ -225,9 +225,9 @@
             "name": "Send Text Message",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -337,9 +337,9 @@
             "name": "Auto Device Send Message",
             "description": "Send a message using the user's connected devices automatically. AuthKey must be sent in the header only. The API picks the least recently used connected device to distribute traffic evenly; no appkey is required.",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "header": [
                     {
@@ -421,7 +421,7 @@
                 },
                 {
                     "name": "No Connected Devices",
-                    "originalRequest": {},
+                    "originalRequest": [],
                     "cookie": [],
                     "status": "Conflict",
                     "code": 409,
@@ -439,9 +439,9 @@
             "name": "Conversation Send Message",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -656,9 +656,9 @@
             "name": "Send Media Message",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -780,9 +780,9 @@
             "name": "Send Template Message",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -914,9 +914,9 @@
             "name": "Send Sticker",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1024,9 +1024,9 @@
             "name": "Send Voice Note",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1134,9 +1134,9 @@
             "name": "Send Location",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1256,9 +1256,9 @@
             "name": "Send Contact",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1390,9 +1390,9 @@
             "name": "Get Device Status",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1476,9 +1476,9 @@
             "name": "Contact Presence",
             "description": "Check if a contact is online, typing, or recording.",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1527,9 +1527,9 @@
             "name": "Get QR Code",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
                 "body": {
                     "mode": "formdata",
@@ -1614,11 +1614,11 @@
             "name": "Get Devices",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -1663,7 +1663,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": [],
                     "status": "OK",
@@ -1682,9 +1682,9 @@
             "name": "Create Device",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -1782,11 +1782,11 @@
             "name": "Get Specific Device",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -1833,7 +1833,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": [],
                     "status": "OK",
@@ -1852,9 +1852,9 @@
             "name": "Update Device",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "PUT",
                 "body": {
                     "mode": "urlencoded",
@@ -1966,11 +1966,11 @@
             "name": "Delete Device",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "DELETE",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -2017,7 +2017,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": [],
                     "status": "OK",
@@ -2036,11 +2036,11 @@
             "name": "Get Apps",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -2085,7 +2085,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": [],
                     "status": "OK",
@@ -2104,9 +2104,9 @@
             "name": "Create App",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "formdata",
@@ -2216,11 +2216,11 @@
             "name": "Get Specific App",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -2267,7 +2267,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": [],
                     "status": "OK",
@@ -2286,11 +2286,11 @@
             "name": "Delete App",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "DELETE",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -2337,7 +2337,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": [],
                     "status": "OK",
@@ -2356,11 +2356,11 @@
             "name": "Get Webhook Settings",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
-                "body": {},
+                "body": [],
                 "header": [
                     {
                         "key": "authkey",
@@ -2405,7 +2405,7 @@
                             "query": [],
                             "variable": []
                         },
-                        "body": {}
+                        "body": []
                     },
                     "cookie": []
                 }
@@ -2419,9 +2419,9 @@
             "name": "Update Webhook Settings",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "POST",
                 "body": {
                     "mode": "raw",
@@ -2500,9 +2500,9 @@
             "name": "Get Profile Pictures (Batch)",
             "description": "",
             "event": [],
-            "auth": {},
+            "auth": [],
             "request": {
-                "auth": {},
+                "auth": [],
                 "method": "GET",
                 "body": {
                     "mode": "formdata",
@@ -2614,6 +2614,81 @@
                 "strictSSL": false,
                 "followRedirects": true
             }
+        },
+        {
+            "name": "Get Groups",
+            "description": "Fetch WhatsApp groups for a specific connected device.",
+            "event": [],
+            "auth": [],
+            "request": {
+                "auth": [],
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "type": "string"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/groups?device_id={{device_uuid}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "groups"
+                    ],
+                    "query": [
+                        {
+                            "key": "device_id",
+                            "value": "{{device_uuid}}"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Send Group Message",
+            "description": "Send a message to a WhatsApp group via a connected device.",
+            "event": [],
+            "auth": [],
+            "request": {
+                "auth": [],
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "authkey",
+                        "value": "{{authkey}}",
+                        "type": "string"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "string"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"device_id\": \"{{device_uuid}}\",\n    \"group_id\": \"120363XXXXXXXX@g.us\",\n    \"message\": \"Hello group from WAAPI\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/groups/send-message",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "groups",
+                        "send-message"
+                    ]
+                }
+            },
+            "response": []
         }
     ],
     "variable": [
@@ -2644,5 +2719,5 @@
         }
     ],
     "event": [],
-    "auth": {}
+    "auth": []
 }

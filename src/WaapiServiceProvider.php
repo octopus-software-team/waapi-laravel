@@ -3,7 +3,6 @@
 namespace OctopusTeam\Waapi;
 
 use Illuminate\Support\ServiceProvider;
-use OctopusTeam\Waapi\Console\Commands\RenewWebhookToken;
 
 class WaapiServiceProvider extends ServiceProvider
 {
@@ -34,11 +33,5 @@ class WaapiServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/../config/waapi.php' => config_path('waapi.php'),
         ], 'config');
-
-        if ($this->app->runningInConsole()) {
-            $this->commands([
-                RenewWebhookToken::class,
-            ]);
-        }
     }
 }

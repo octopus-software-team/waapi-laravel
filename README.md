@@ -1,26 +1,58 @@
-# WAAPI Laravel Package
+<p align="center">
+  <a href="https://waapi.octopusteam.net" target="_blank">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/dark-logo.svg">
+      <img src="assets/light-logo.svg" alt="WAAPI Logo" width="380">
+    </picture>
+  </a>
+</p>
 
-<img src="assets/dark-logo.svg" alt="WAAPI Logo" width="900">
+<p align="center">
+  <b>Modern WhatsApp API Integration for Laravel</b><br>
+  Built with ❤️ by <a href="https://octopusteam.net" target="_blank">Octopus Team</a>
+</p>
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/octopusteam/waapi-laravel.svg?style=flat-square)](https://packagist.org/packages/octopusteam/waapi-laravel)
-[![Total Downloads](https://img.shields.io/packagist/dt/octopusteam/waapi-laravel.svg?style=flat-square)](https://packagist.org/packages/octopusteam/waapi-laravel)
-[![License](https://img.shields.io/packagist/l/octopusteam/waapi-laravel.svg?style=flat-square)](https://packagist.org/packages/octopusteam/waapi-laravel)
+<p align="center">
+  <a href="https://packagist.org/packages/octopusteam/waapi-laravel"><img src="https://img.shields.io/packagist/v/octopusteam/waapi-laravel.svg?style=flat-square" alt="Latest Version on Packagist"></a>
+  <a href="https://packagist.org/packages/octopusteam/waapi-laravel"><img src="https://img.shields.io/packagist/dt/octopusteam/waapi-laravel.svg?style=flat-square" alt="Total Downloads"></a>
+  <a href="https://github.com/octopus-software-team/waapi-laravel/blob/main/LICENSE"><img src="https://img.shields.io/packagist/l/octopusteam/waapi-laravel.svg?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/PHP-8.0%2B-blue?style=flat-square" alt="PHP 8.0+">
+  <img src="https://img.shields.io/badge/Laravel-8%20|%209%20|%2010%20|%2011%20|%2012-red?style=flat-square" alt="Laravel Support">
+</p>
 
-This package provides a simple and expressive API for interacting with the WAAPI (WhatsApp API) service within a Laravel application.
+---
 
-## Features
+## Overview
 
-- Send text messages, media, templates, stickers, voice notes, locations, and contacts.
-- **New** Send conversation messages and check contact presence.
-- **New** Manage Devices and Apps (Create, Read, Update, Delete).
-- **New** Check messages status and fetch profile pictures in batch.
-- Fluent and expressive API.
-- Automatic webhook route registration.
-- **New** `WebhookReceived` event for incoming data.
-- Integration with Webhook.site for easy debugging.
-- Artisan command to renew Webhook.site token.
+**`octopusteam/waapi-laravel`** provides an expressive, fluent client for integrating the **WAAPI Pro** WhatsApp API service into any Laravel application.
+
+Whether you need automatic load-balanced message routing across multiple WhatsApp devices, group management, rich media, templates, OTPs, or device management, this package makes it clean and effortless.
+
+## Highlights & Features
+
+- ⚡ **Auto-Device Load Balancing**: Route messages automatically across your connected WhatsApp devices using Least Recently Used (LRU) round-robin.
+- 👥 **Group Management & Messaging**: Fetch WhatsApp groups per device and send messages directly to groups.
+- 💬 **Rich Messaging Support**: Send plain text, OTPs, files (PDF/Images), templates with dynamic variables, stickers (WebP), voice notes, location coordinates, and contacts.
+- 📥 **Tracked Conversation Inboxes**: Keep messages organized inside customer conversation threads with custom tracking metadata.
+- 📱 **Device & QR Operations**: Check device status and retrieve QR codes for instant connection.
+- 📊 **Message Status Tracking**: Inspect delivery status for individual messages or query batch IDs.
+- 👤 **Contact Presence & Batch Avatars**: Detect contact presence (online, offline) and download profile pictures in bulk.
+- 🛠️ **Full Devices & Apps CRUD**: Create, read, update, and delete devices and apps programmatically.
+- 🌐 **Webhook Settings API**: Inspect and configure your WAAPI account webhook endpoints directly via API.
+- 💡 **Complete IDE Autocompletion**: The `Waapi` facade includes full PHPDoc method signatures for PhpStorm and VS Code.
+
+---
+
+## Requirements
+
+- **PHP**: 8.0 or higher (Supports PHP 8.1, 8.2, 8.3, 8.4, 8.5)
+- **Laravel**: 8.x, 9.x, 10.x, 11.x, or 12.x
+
+---
 
 ## Installation
+
+Install the package via Composer:
 
 ```bash
 composer require octopusteam/waapi-laravel
@@ -32,184 +64,325 @@ Publish the configuration file:
 php artisan vendor:publish --provider="OctopusTeam\Waapi\WaapiServiceProvider"
 ```
 
-This will create a `config/waapi.php` file in your application.
+This publishes `config/waapi.php` to your Laravel app.
+
+---
 
 ## Configuration
 
-Update your `.env` file with your WAAPI credentials:
+Add your WAAPI credentials to your `.env` file:
 
-```
+```env
 WAAPI_APP_URL=https://waapi.octopusteam.net/api/create-message
 WAAPI_APP_KEY=your_app_key
 WAAPI_AUTH_KEY=your_auth_key
-WAAPI_WEBHOOK_SITE_TOKEN=your_webhook_site_token
-WAAPI_UPDATE_DEVICE_WEBHOOK=your_device_uuid_for_webhook_update
+
+# Optional default device UUID for device-specific actions
+WAAPI_DEVICE_ID=your_device_uuid
 ```
 
-## Usage
+You can find your **Auth Key** and create **App Keys** and **Devices** directly on your [WAAPI Dashboard](https://waapi.octopusteam.net).
 
-### Sending Messages
+---
 
-You can send messages using the `Waapi` facade or by injecting the `Waapi` class.
+## Usage Guide
+
+Use the `Waapi` facade in your controllers, services, or jobs:
 
 ```php
 use OctopusTeam\Waapi\Facades\Waapi;
-
-// Send a simple text message
-Waapi::sendMessage('201xxxxxxxxx', 'Hello, world!');
-
-// Send an OTP with custom message
-$otp = Waapi::generateOtp();
-Waapi::sendOtp('201xxxxxxxxx', $otp, false, false, ":otp is your verification code.");
-
-// Send Media (File)
-Waapi::sendMedia('201xxxxxxxxx', 'Here is your invoice', 'https://example.com/invoice.pdf');
-
-// Send Template
-Waapi::sendTemplate('201xxxxxxxxx', 'template_id', [
-    'variables[{1}]' => 'Value 1',
-    'variables[{2}]' => 'Value 2'
-]);
-
-// Send Sticker
-Waapi::sendSticker('201xxxxxxxxx', 'https://example.com/sticker.webp');
-
-// Send Voice Note
-Waapi::sendVoice('201xxxxxxxxx', 'https://example.com/voice.mp3');
-
-// Send Location
-Waapi::sendLocation('201xxxxxxxxx', '30.0444', '31.2357');
-
-// Send Contact
-Waapi::sendContact('201xxxxxxxxx', 'John Doe', '201xxxxxxxxx', 'Octopus Team');
-
-// Send Conversation Message
-Waapi::sendConversationMessage('201xxxxxxxxx', 'Hello from conversation');
 ```
 
-### Device Status & QR Code
+### 1. Auto-Device Load-Balanced Messaging
+
+Sends messages automatically distributed across all connected devices using least-recently-used round-robin. Requires only your `authkey` (no appkey needed):
 
 ```php
-// Get Device Status
-$status = Waapi::getDeviceStatus('device_id');
+// Basic auto-routed message
+$response = Waapi::sendAutoDeviceMessage('2010xxxxxxxx', 'Hello from WAAPI auto routing!');
 
-// Get QR Code
-$qr = Waapi::getQrCode('device_id');
+// With message type and custom tracking data
+$response = Waapi::sendAutoDeviceMessage(
+    to: '2010xxxxxxxx',
+    message: 'Your order #ORD-1001 has been dispatched.',
+    type: 'text',
+    customData: [
+        'order_id' => 'ORD-1001',
+        'customer_id' => 45,
+    ]
+);
 ```
 
-### Message Status
+> **Alias available:** `Waapi::autoDeviceSendMessage(...)`
+
+---
+
+### 2. Standard Messaging (App-Specific)
+
+#### Simple Text Message
+```php
+$response = Waapi::sendMessage('2010xxxxxxxx', 'Hello, world!');
+```
+
+#### OTP Verification Code
+```php
+// Generate a 6-digit OTP
+$otp = Waapi::generateOtp(6);
+
+// Send the OTP
+$response = Waapi::sendOtp('2010xxxxxxxx', (string) $otp);
+
+// With custom message format
+$response = Waapi::sendOtp(
+    phone: '2010xxxxxxxx',
+    otp: (string) $otp,
+    messageFormat: 'Your verification code is :otp. Do not share it.'
+);
+```
+
+#### Media Message (Image, PDF, Document)
+```php
+$response = Waapi::sendMedia(
+    phone: '2010xxxxxxxx',
+    message: 'Here is your monthly invoice',
+    fileUrl: 'https://example.com/invoices/INV-2026.pdf'
+);
+```
+
+#### Template Message
+```php
+$response = Waapi::sendTemplate(
+    phone: '2010xxxxxxxx',
+    templateId: 'order_update',
+    variables: [
+        'variables[1]' => 'Mohamed',
+        'variables[2]' => 'ORD-1001',
+    ]
+);
+```
+
+#### Sticker (WebP)
+```php
+$response = Waapi::sendSticker(
+    phone: '2010xxxxxxxx',
+    stickerUrl: 'https://example.com/stickers/happy.webp',
+    deviceId: 'your-device-uuid' // optional
+);
+```
+
+#### Voice Note (Audio)
+```php
+$response = Waapi::sendVoice(
+    phone: '2010xxxxxxxx',
+    audioUrl: 'https://example.com/audio/voice-note.ogg',
+    deviceId: 'your-device-uuid' // optional
+);
+```
+
+#### Location Pin
+```php
+$response = Waapi::sendLocation(
+    phone: '2010xxxxxxxx',
+    latitude: '30.0444',
+    longitude: '31.2357',
+    name: 'Cairo Office' // optional
+);
+```
+
+#### Contact Card (vCard)
+```php
+$response = Waapi::sendContact(
+    phone: '2010xxxxxxxx',
+    contactName: 'Octopus Support',
+    contactNumber: '201000000000',
+    organization: 'Octopus Team' // optional
+);
+```
+
+---
+
+### 3. WhatsApp Groups
+
+#### Fetch Groups for a Device
+```php
+$groups = Waapi::getGroups('device-uuid');
+```
+
+#### Send a Message to a Group
+```php
+$response = Waapi::sendGroupMessage(
+    deviceId: 'device-uuid',
+    groupId: '120363XXXXXXXX@g.us',
+    message: 'Hello everyone in the team group!'
+);
+```
+
+---
+
+### 4. Conversation Inbox Messaging
+
+Maintains context inside the customer's chat conversation inbox:
 
 ```php
-// Get single message status
+$response = Waapi::sendConversationMessage(
+    to: '2010xxxxxxxx',
+    message: 'Message stored inside conversation inbox',
+    type: 'text',
+    customData: [
+        'ticket_id' => 'TCK-552',
+    ],
+    deviceId: 'device-uuid' // optional
+);
+```
+
+---
+
+### 5. Device Status & QR Code Connection
+
+#### Get Device Status
+```php
+$status = Waapi::getDeviceStatus('device-uuid');
+// Returns connection state: connected, disconnected, etc.
+```
+
+#### Get QR Code for Device Linking
+```php
+$qr = Waapi::getQrCode('device-uuid');
+// Returns QR code payload / image URL to scan with WhatsApp
+```
+
+---
+
+### 6. Message Status Tracking
+
+#### Check Single Message Status
+```php
 $status = Waapi::getMessageStatus('message_id');
-
-// Get multiple messages status
-$status = Waapi::getMessagesStatus(['id1', 'id2', 'id3']);
 ```
 
-### Devices Management
+#### Check Batch Messages Status
+```php
+$status = Waapi::getMessagesStatus(['89', '90', '91', '92']);
+```
+
+---
+
+### 7. Contact Presence & Batch Profile Pictures
+
+#### Check Contact Presence (Online / Typing)
+```php
+$presence = Waapi::contactPresence('device-uuid', '2010xxxxxxxx');
+```
+
+#### Batch Profile Picture Fetching
+```php
+$pictures = Waapi::getProfilePictures(
+    phones: ['2010xxxxxxxx', '2011xxxxxxxx'],
+    deviceId: 'device-uuid', // optional
+    isGroup: false           // true for group JIDs
+);
+```
+
+---
+
+### 8. Devices Management (CRUD)
 
 ```php
-// Get all devices
+// List all devices
 $devices = Waapi::getDevices();
 
 // Create a new device
-$device = Waapi::createDevice('New Device Name', 'https://webhook.site/...');
+$device = Waapi::createDevice(
+    name: 'Sales WhatsApp',
+    webhookUrl: 'https://your-domain.com/api/waapi/webhook' // optional
+);
 
 // Get a specific device
-$device = Waapi::getDevice('device_id');
+$device = Waapi::getDevice('device-uuid');
 
-// Update a device
-$updated = Waapi::updateDevice('device_id', 'Updated Name', 'https://webhook.site/...');
+// Update device name or webhook destination
+$updated = Waapi::updateDevice(
+    deviceId: 'device-uuid',
+    name: 'Sales WhatsApp (Updated)',
+    webhookUrl: 'https://your-domain.com/api/waapi/webhook'
+);
 
-// Delete a device
-$deleted = Waapi::deleteDevice('device_id');
+// Delete device
+$deleted = Waapi::deleteDevice('device-uuid');
 ```
 
-### Apps Management
+---
+
+### 9. Apps Management (CRUD)
 
 ```php
-// Get all apps
+// List all apps
 $apps = Waapi::getApps();
 
-// Create a new app
-$app = Waapi::createApp('App Name', 'device_id', 'https://example.com');
+// Create a new app linked to a device
+$app = Waapi::createApp(
+    name: 'E-commerce App',
+    deviceId: 'device-uuid',
+    website: 'https://example.com' // optional
+);
 
 // Get a specific app
-$app = Waapi::getApp('app_id');
+$app = Waapi::getApp('app-uuid');
 
 // Delete an app
-$deleted = Waapi::deleteApp('app_id');
+$deleted = Waapi::deleteApp('app-uuid');
 ```
 
-### Profile & Presence
+---
+
+### 10. Webhook Settings API
+
+Configure the webhook destination directly on your WAAPI account:
 
 ```php
-// Check contact presence on WhatsApp
-$presence = Waapi::contactPresence('device_id', '201xxxxxxxxx');
-
-// Get Profile Pictures (batch)
-$pictures = Waapi::getProfilePictures(['201xxxxxxxxx', '201yyyyyyyyy'], 'device_id');
-```
-
-### Webhook Settings API
-
-```php
-// Get current webhook settings
+// Retrieve current webhook configuration
 $settings = Waapi::getWebhookSettings();
 
-// Update webhook settings
-$updated = Waapi::updateWebhookSettings('https://example.com/webhook');
+// Update account webhook destination
+$updated = Waapi::updateWebhookSettings('https://your-domain.com/api/waapi/webhook');
 ```
 
-### Webhook Handling
+---
 
-The package can automatically register a webhook route to handle incoming data from WAAPI. To enable this, ensure the following is in your `config/waapi.php`:
+## Postman Collection
 
-```php
-'webhook' => [
-    'enabled' => true,
-    'auto_register' => true,
-],
-```
+A complete, ready-to-import Postman Collection is included in the root of this repository:
+[`waapi_collection.json`](./waapi_collection.json).
 
-By default, the route is `POST /api/webhook/whatsapp`.
+You can import it into Postman to test and inspect all WAAPI Pro endpoints with pre-configured variables (`{{baseUrl}}`, `{{authkey}}`, `{{appkey}}`, `{{device_uuid}}`).
 
-#### Events
+---
 
-When a webhook is received, the package fires the `OctopusTeam\Waapi\Events\WebhookReceived` event. You can listen to this event in your application's `EventServiceProvider`.
+## Running Tests
 
-```php
-use OctopusTeam\Waapi\Events\WebhookReceived;
-
-protected $listen = [
-    WebhookReceived::class => [
-        SendEmailNotification::class,
-    ],
-];
-```
-
-The event contains the webhook data in the `$data` property.
-
-### Webhook.site Integration
-
-For development and debugging, you can use the Webhook.site integration to inspect incoming webhook data.
-
-```php
-// Get the last 50 requests from Webhook.site
-$data = Waapi::getWebhookSiteData(50);
-
-// Get the decoded content from the last 50 requests
-$content = Waapi::getWebhookSiteContent(50);
-
-// Get a specific request by its ID
-$request = Waapi::getWebhookSiteRequest('request-uuid');
-```
-
-### Artisan Command
-
-To renew your `webhook.site` token automatically, you can run the following Artisan command. This will generate a new token, update your `.env` file, and update the webhook URL via the WAAPI service.
+Run the test suite using PHPUnit:
 
 ```bash
-php artisan waapi:webhook-renew
+composer test
+# or
+./vendor/bin/phpunit
 ```
+
+---
+
+## Security Vulnerabilities
+
+If you discover any security vulnerabilities, please send an e-mail to [octopussoftwareteam@gmail.com](mailto:octopussoftwareteam@gmail.com).
+
+---
+
+## Credits
+
+- **[Octopus Team](https://octopusteam.net)**
+- **[Abdallah Mahmoud](https://github.com/eldapour)**
+
+---
+
+## License
+
+The MIT License (MIT). Please see the [License File](LICENSE) for more information.
