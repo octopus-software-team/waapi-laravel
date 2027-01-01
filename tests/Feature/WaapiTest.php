@@ -281,4 +281,99 @@ class WaapiTest extends TestCase
         $this->assertEquals('https://waapi.octopusteam.net/api', Waapi::getBaseApiUrl());
         $this->assertEquals('https://waapi.octopusteam.net/api/create-message', Waapi::getCreateMessageUrl());
     }
+
+    public function test_it_can_send_poll_and_fetch_results()
+    {
+        Http::fake([
+            '*/create-message' => Http::response([
+                'message_status' => 'Success',
+                'data' => [
+                    'message_id' => 415,
+                    'poll_id' => 15,
+                    'results_url' => 'https://waapi.octopusteam.net/api/polls/15/results',
+                ],
+            ], 202),
+            '*/polls/15/results*' => Http::response([
+                'status' => 'Success',
+                'data' => [
+                    'poll_id' => 15,
+                    'total_voters' => 4,
+                    'results' => [
+                        ['option' => 'Sales', 'count' => 3, 'percentage' => 75.0],
+                        ['option' => 'Support', 'count' => 1, 'percentage' => 25.0],
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        // Validation guards
+        $emptyQuestion = Waapi::sendPoll('201234567890', '   ', ['Sales', 'Support']);
+        $this->assertFalse($emptyQuestion['success']);
+        $this->assertEquals(422, $emptyQuestion['status']);
+
+        $tooFew = Waapi::sendPoll('201234567890', 'Question?', ['OnlyOne', 'OnlyOne']);
+        $this->assertFalse($tooFew['success']);
+        $this->assertEquals(422, $tooFew['status']);
+
+        // Valid poll send (strips +, spaces)
+        $sent = Waapi::sendPoll('+20 123 456 7890', 'Who should contact you?', ['Sales', 'Support'], 1);
+        $this->assertTrue($sent['success']);
+        $this->assertEquals(15, $sent['data']['data']['poll_id']);
+
+        Http::assertSent(function ($request) {
+            return str_contains($request->url(), '/create-message')
+                && $request['type'] === 'poll'
+                && $request['to'] === '201234567890'
+                && $request['question'] === 'Who should contact you?'
+                && $request['options'] === ['Sales', 'Support']
+                && $request['selectable_count'] === 1;
+        });
+
+        // Results fetch
+        $results = Waapi::getPollResults(15);
+        $this->assertTrue($results['success']);
+        $this->assertEquals(4, $results['data']['data']['total_voters']);
+    }
+
+    public function test_it_supports_fluent_multi_tenant_overrides_and_helpers()
+    {
+        Http::fake([
+            '*/create-message' => Http::response(['status' => 'success'], 200),
+        ]);
+
+        $this->assertEquals('201012345678', Waapi::normalizePhone('+20 101-234-5678'));
+
+        $tenantClient = Waapi::withCredentials('tenant_auth', 'tenant_app', 'tenant_device')
+            ->withTimeout(15)
+            ->withSslVerify(true);
+
+        $response = $tenantClient->sendMessage('201012345678', 'Tenant message');
+        $this->assertTrue($response['success']);
+
+        // Singleton must remain unaffected
+        Waapi::sendMessage('201012345678', 'Default message');
+
+        $recorded = Http::recorded();
+        $this->assertEquals('tenant_auth', $recorded[0][0]['authkey']);
+        $this->assertEquals('tenant_app', $recorded[0][0]['appkey']);
+        $this->assertEquals('test_auth_key', $recorded[1][0]['authkey']);
+        $this->assertEquals('test_app_key', $recorded[1][0]['appkey']);
+    }
+
+    public function test_it_supports_new_waapi_endpoints()
+    {
+        Http::fake([
+            '*/contact-presence/watch' => Http::response(['success' => true], 200),
+            '*/test-connected-webhook' => Http::response(['success' => true], 200),
+            '*/get-user-apps*' => Http::response(['apps' => []], 200),
+            '*/send-confirmation-flow' => Http::response(['success' => true], 200),
+            '*/flows/status' => Http::response(['status' => 'pending'], 200),
+        ]);
+
+        $this->assertTrue(Waapi::watchContactPresence('+20 1012345678', 'dev-1', ['ticket' => 77])['success']);
+        $this->assertTrue(Waapi::testConnectedWebhook()['success']);
+        $this->assertTrue(Waapi::getUserApps()['success']);
+        $this->assertTrue(Waapi::sendConfirmationFlow(['to' => '201012345678', 'message' => 'Confirm?'])['success']);
+        $this->assertTrue(Waapi::getFlowStatus(['flow_id' => 10])['success']);
+    }
 }

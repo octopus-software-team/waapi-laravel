@@ -11,6 +11,8 @@ class Waapi
     protected string $appkey;
     protected string $authkey;
     protected ?string $defaultDeviceId;
+    protected int $timeout;
+    protected bool $verifySsl;
 
     /**
      * Waapi constructor.
@@ -19,10 +21,80 @@ class Waapi
      */
     public function __construct()
     {
-        $this->url = (string) config('waapi.app_url', config('waapi.base_url', 'https://waapi.octopusteam.net/api/create-message'));
+        $this->url = (string) config('waapi.app_url', config('waapi.base_url', 'https://waapi.octopusteam.net/api'));
         $this->appkey = (string) config('waapi.app_key', '');
         $this->authkey = (string) config('waapi.auth_key', '');
         $this->defaultDeviceId = config('waapi.device_id');
+        $this->timeout = max(1, (int) config('waapi.timeout', 30));
+        $this->verifySsl = (bool) config('waapi.verify_ssl', false);
+    }
+
+    /**
+     * Return a cloned client configured for a specific tenant/account.
+     */
+    public function withCredentials(string $authKey, ?string $appKey = null, ?string $deviceId = null): self
+    {
+        $clone = clone $this;
+        $clone->authkey = $authKey;
+        if ($appKey !== null) {
+            $clone->appkey = $appKey;
+        }
+        if ($deviceId !== null) {
+            $clone->defaultDeviceId = $deviceId;
+        }
+        return $clone;
+    }
+
+    /**
+     * Return a cloned client with a custom request timeout in seconds.
+     */
+    public function withTimeout(int $seconds): self
+    {
+        $clone = clone $this;
+        $clone->timeout = max(1, $seconds);
+        return $clone;
+    }
+
+    /**
+     * Return a cloned client with explicit SSL verification setting.
+     */
+    public function withSslVerify(bool $verify = true): self
+    {
+        $clone = clone $this;
+        $clone->verifySsl = $verify;
+        return $clone;
+    }
+
+    /**
+     * Normalize a phone number to digits only (international format without + or spaces).
+     */
+    public function normalizePhone(string $phone): string
+    {
+        return preg_replace('/\D+/', '', $phone) ?? '';
+    }
+
+    /**
+     * Resolve device ID using explicit value or configured default.
+     */
+    protected function resolveDeviceId(?string $deviceId = null): ?string
+    {
+        $resolved = $deviceId ?: $this->defaultDeviceId;
+        return ($resolved !== null && trim((string) $resolved) !== '') ? trim((string) $resolved) : null;
+    }
+
+    /**
+     * Build a pre-configured HTTP client instance.
+     */
+    protected function http(?bool $verify = null, array $headers = [])
+    {
+        $client = Http::timeout($this->timeout)
+            ->withOptions(['verify' => $verify ?? $this->verifySsl]);
+
+        if (!empty($headers)) {
+            $client = $client->withHeaders($headers);
+        }
+
+        return $client;
     }
 
     /**
@@ -159,11 +231,11 @@ class Waapi
      */
     public function generateOtp(int $length = 6): int
     {
-        $otp = '';
-        for ($i = 0; $i < $length; $i++) {
-            $otp .= mt_rand(0, 9);
-        }
-        return (int) $otp;
+        $length = max(1, min($length, 15));
+        $min = (int) (10 ** ($length - 1));
+        $max = (int) ((10 ** $length) - 1);
+
+        return random_int($min, $max);
     }
 
     /**
@@ -866,6 +938,202 @@ class Waapi
             ->post($url, [
                 'webhook_url' => $webhookUrl,
             ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send an interactive WhatsApp Poll via /create-message.
+     * Requires a WAAPI plan that supports webhooks (webhook_support).
+     *
+     * @param string $phone Recipient phone number (international format)
+     * @param string $question Poll question text
+     * @param array $options 2 to 12 unique option strings
+     * @param int $selectableCount 1 for single choice (default), 0 for unlimited multi-choice
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function sendPoll(string $phone, string $question, array $options, int $selectableCount = 1, bool $verify = false): array
+    {
+        $cleanQuestion = trim($question);
+        $cleanOptions = array_values(array_unique(array_filter(
+            array_map(fn ($opt) => trim((string) $opt), $options),
+            fn ($opt) => $opt !== ''
+        )));
+
+        if ($cleanQuestion === '') {
+            return [
+                'success' => false,
+                'status' => 422,
+                'error' => ['error' => 'Poll question is required.'],
+            ];
+        }
+
+        if (count($cleanOptions) < 2 || count($cleanOptions) > 12) {
+            return [
+                'success' => false,
+                'status' => 422,
+                'error' => ['error' => 'Poll options must contain between 2 and 12 unique items.'],
+            ];
+        }
+
+        $safeCount = max(0, min($selectableCount, count($cleanOptions)));
+
+        $response = $this->http($verify, ['Accept' => 'application/json'])
+            ->post($this->getCreateMessageUrl(), [
+                'appkey' => $this->appkey,
+                'authkey' => $this->authkey,
+                'to' => $this->normalizePhone($phone) ?: $phone,
+                'type' => 'poll',
+                'question' => $cleanQuestion,
+                'options' => $cleanOptions,
+                'selectable_count' => $safeCount,
+            ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Fetch aggregated vote statistics for a poll.
+     * Requires a WAAPI plan that supports webhooks (webhook_support).
+     *
+     * @param int|string $pollId Poll ID returned by sendPoll()
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function getPollResults(int|string $pollId, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/polls/' . $pollId . '/results';
+
+        $response = $this->http($verify, [
+            'authkey' => $this->authkey,
+            'Accept' => 'application/json',
+        ])->get($url, [
+            'authkey' => $this->authkey,
+        ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Watch a contact's online presence and receive webhook notifications when they come online.
+     *
+     * @param string $phone Contact phone number
+     * @param string|null $deviceId Optional device UUID (defaults to WAAPI_DEVICE_ID)
+     * @param array $customData Optional metadata echoed back to your webhook
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function watchContactPresence(string $phone, ?string $deviceId = null, array $customData = [], bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/contact-presence/watch';
+
+        $payload = [
+            'authkey' => $this->authkey,
+            'phone' => $this->normalizePhone($phone) ?: $phone,
+        ];
+
+        $targetDeviceId = $this->resolveDeviceId($deviceId);
+        if ($targetDeviceId) {
+            $payload['device_id'] = $targetDeviceId;
+        }
+
+        if (!empty($customData)) {
+            $payload['custom_data'] = $customData;
+        }
+
+        $response = $this->http($verify, [
+            'authkey' => $this->authkey,
+            'Accept' => 'application/json',
+        ])->post($url, $payload);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Trigger a test connected webhook ping to verify your webhook endpoint.
+     *
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function testConnectedWebhook(bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/test-connected-webhook';
+
+        $response = $this->http($verify, [
+            'authkey' => $this->authkey,
+            'Accept' => 'application/json',
+        ])->post($url, [
+            'authkey' => $this->authkey,
+        ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Fetch all user apps along with their linked devices.
+     *
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function getUserApps(bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/get-user-apps';
+
+        $response = $this->http($verify, [
+            'authkey' => $this->authkey,
+            'Accept' => 'application/json',
+        ])->get($url, [
+            'authkey' => $this->authkey,
+        ]);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Send a confirmation flow message.
+     *
+     * @param array $payload Flow payload expected by /send-confirmation-flow
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function sendConfirmationFlow(array $payload, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/send-confirmation-flow';
+
+        $body = array_merge([
+            'appkey' => $this->appkey,
+            'authkey' => $this->authkey,
+        ], $payload);
+
+        $response = $this->http($verify, [
+            'authkey' => $this->authkey,
+            'Accept' => 'application/json',
+        ])->post($url, $body);
+
+        return $this->formatResponse($response);
+    }
+
+    /**
+     * Query the status of a confirmation flow.
+     *
+     * @param array $payload Flow status query payload
+     * @param bool $verify SSL verification
+     * @return array
+     */
+    public function getFlowStatus(array $payload, bool $verify = false): array
+    {
+        $url = $this->getBaseApiUrl() . '/flows/status';
+
+        $body = array_merge([
+            'appkey' => $this->appkey,
+            'authkey' => $this->authkey,
+        ], $payload);
+
+        $response = $this->http($verify, [
+            'authkey' => $this->authkey,
+            'Accept' => 'application/json',
+        ])->post($url, $body);
 
         return $this->formatResponse($response);
     }

@@ -345,6 +345,57 @@ $settings = Waapi::getWebhookSettings();
 
 // Update account webhook destination
 $updated = Waapi::updateWebhookSettings('https://your-domain.com/api/waapi/webhook');
+
+// Trigger a test ping to verify your webhook receiver
+$ping = Waapi::testConnectedWebhook();
+```
+
+---
+
+### Interactive Polls (Requires Webhook Plan)
+
+Send native WhatsApp Polls through `/api/create-message` (`type: "poll"`) and fetch real-time aggregated vote statistics.
+
+```php
+// Send a single-choice poll (use selectableCount: 0 for unlimited multi-choice)
+$poll = Waapi::sendPoll(
+    phone: '201012345678',
+    question: 'Which service do you need?',
+    options: ['Sales', 'Technical Support', 'Custom Development'],
+    selectableCount: 1
+);
+
+// Fetch aggregated results (counts, percentages, voters)
+$pollId = $poll['data']['data']['poll_id'];
+$results = Waapi::getPollResults($pollId);
+```
+
+When a recipient votes, changes, or retracts their vote, WAAPI sends a `poll.vote` webhook event to your configured webhook URL.
+
+---
+
+### Multi-Tenant & Fluent Client Helpers (v3.2.0)
+
+Override credentials, timeout, or SSL verification cleanly per request without mutating the singleton instance:
+
+```php
+$response = Waapi::withCredentials($tenantAuthKey, $tenantAppKey, $tenantDeviceUuid)
+    ->withTimeout(15)
+    ->withSslVerify(true)
+    ->sendMessage('201012345678', 'Hello from tenant account!');
+
+// Watch contact presence (triggers webhook when contact comes online)
+Waapi::watchContactPresence('201012345678', customData: ['ticket_id' => 77]);
+
+// Fetch user apps with linked devices
+$apps = Waapi::getUserApps();
+
+// Confirmation flows
+Waapi::sendConfirmationFlow(['to' => '201012345678', 'message' => 'Confirm your order?']);
+Waapi::getFlowStatus(['flow_id' => 10]);
+
+// Normalize phone numbers to international digits only
+$clean = Waapi::normalizePhone('+20 101-234-5678'); // "201012345678"
 ```
 
 ---
